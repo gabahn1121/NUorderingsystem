@@ -1,55 +1,50 @@
 package com.example.nuorderingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-
-    EditText username, password;
-    Button btnlogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        username = findViewById(R.id.username);
-        password = findViewById(R.id.password);
-        btnlogin = findViewById(R.id.btnlogin);
+        EditText edtUsername = findViewById(R.id.edtUsername);
+        EditText edtPassword = findViewById(R.id.edtPassword);
+        Button btnLogin = findViewById(R.id.btnLogin);
 
-        btnlogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
+        btnLogin.setOnClickListener(v -> {
 
-                String user = username.getText().toString().trim();
-                String pass = password.getText().toString();
+            String username = edtUsername.getText().toString().trim();
+            String password = edtPassword.getText().toString();
 
-                if (user.equals("student") && pass.equals("12345")) {
+            if (username.equals("student") &&
+                    password.equals("12345")) {
 
-                    Toast.makeText(MainActivity.this,
-                            "Login Successful!",
-                            Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,
+                        "Login Successful!",
+                        Toast.LENGTH_SHORT).show();
 
-                    Intent intent = new Intent(
-                            MainActivity.this,
-                            DashboardActivity.class);
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        DashboardActivity.class
+                );
 
-                    intent.putExtra("username", user);
+                intent.putExtra("username", username);
 
-                    startActivity(intent);
+                startActivity(intent);
 
-                } else {
+            } else {
 
-                    Toast.makeText(MainActivity.this,
-                            "Invalid username or password!",
-                            Toast.LENGTH_SHORT).show();
-                }
+                Toast.makeText(this,
+                        "Invalid username or password!",
+                        Toast.LENGTH_SHORT).show();
             }
         });
     }
